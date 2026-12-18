@@ -39,3 +39,15 @@ restaurant-website/
 │       └── app.js         # API integration, filters, cart & validation
 ├── .gitignore
 └── README.md
+
+
+🚀 Getting StartedPrerequisitesPython 3.8+MySQL Server (CLI or Workbench)A modern web browser (VS Code Live Server recommended)1. Clone the RepositoryBashgit clone [https://github.com/ponugupativenkataganesh15h-blip/Spice-and-Ember.git](https://github.com/ponugupativenkataganesh15h-blip/Spice-and-Ember.git)
+cd Spice-and-Ember
+2. Set Up the MySQL DatabaseOpen your MySQL Command Line Client (or MySQL Workbench) and run:SQLSOURCE backend/database.sql;
+Verify the tables and seeded menu items:SQLUSE restaurant_db;
+SHOW TABLES;
+SELECT id, name, price FROM menu_items;
+3. Configure & Run the FastAPI BackendBashcd backend
+pip install -r requirements.txt
+Update "password": "your_mysql_password" in backend/main.py with your local MySQL root password (do not commit your password to Git).Start the server:Bashuvicorn main:app --reload
+The API will run at http://127.0.0.1:8000 (interactive Swagger docs available at http://127.0.0.1:8000/docs).4. Launch the FrontendOpen frontend/index.html in your browser (or right-click index.html in VS Code and select Open with Live Server). The menu will load automatically from your FastAPI backend.🔌 API EndpointsMethodEndpointDescriptionGET/Health check confirming the FastAPI server is runningGET/api/menuFetch all menu items from MySQLPOST/api/ordersSave a customer order (items, subtotal, 5% GST, grand total)POST/api/reservationsStore a new table reservation in MySQL👤 AuthorPonugupati Venkata GaneshGitHub: @ponugupativenkataganesh15h-blip
