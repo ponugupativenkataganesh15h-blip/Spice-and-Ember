@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice & Ember | Fine Dining & Online Ordering</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="#" class="logo">Spice & Ember</a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <button class="btn-outline" onclick="openBookingModal()">Book a Table</button>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" title="Toggle Theme">🌙</button>
+      <button class="cart-btn" onclick="toggleCart()">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Authentic Flavors, Crafted Fresh</h1>
+      <p>Wood-fired specialties, handcrafted starters, and signature beverages delivered hot or served at your table.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <button class="btn-secondary" onclick="openBookingModal()">Reserve a Table</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu & Controls Section -->
+  <main class="container" id="menu">
+    <div class="section-header">
+      <h2>Our Signature Menu</h2>
+      <p>Filter by category, dietary preference, or search for your favorite dish.</p>
+    </div>
+
+    <!-- Search & Dietary Controls -->
+    <div class="controls-bar">
+      <input 
+        type="text" 
+        id="search-input" 
+        placeholder="Search dishes (e.g., Paneer, Pizza, Cold Brew)..." 
+        aria-label="Search menu"
+      />
+      <label class="veg-toggle">
+        <input type="checkbox" id="veg-only-checkbox" />
+        <span class="veg-indicator">●</span> Pure Veg Only
+      </label>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="filters" id="category-filters">
+      <button class="filter-btn active" data-category="all">All Dishes</button>
+      <button class="filter-btn" data-category="starters">Starters</button>
+      <button class="filter-btn" data-category="mains">Main Course</button>
+      <button class="filter-btn" data-category="desserts">Desserts</button>
+      <button class="filter-btn" data-category="drinks">Drinks</button>
+    </div>
+
+    <!-- Dynamic Menu Grid -->
+    <div class="menu-grid" id="menu-grid"></div>
+  </main>
+
+  <!-- About / Info Strip -->
+  <section class="info-strip" id="about">
+    <div class="container info-grid">
+      <div>
+        <h3>Opening Hours</h3>
+        <p>Mon – Fri: 11:30 AM – 11:00 PM</p>
+        <p>Sat – Sun: 11:00 AM – 12:00 AM</p>
+      </div>
+      <div>
+        <h3>Location</h3>
+        <p>42 Culinary Avenue, Food District</p>
+        <p>Reservations: +91 98765 43210</p>
+      </div>
+      <div>
+        <h3>Fresh Guarantee</h3>
+        <p>Locally sourced spices, zero artificial colors, and made-to-order wood-fired dishes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h2>Your Order</h2>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="bill-row">
+        <span>Item Subtotal</span>
+        <span>₹<span id="cart-subtotal">0</span></span>
+      </div>
+      <div class="bill-row">
+        <span>GST (5%)</span>
+        <span>₹<span id="cart-tax">0</span></span>
+      </div>
+      <div class="bill-row total-row">
+        <span>Grand Total</span>
+        <span>₹<span id="cart-total">0</span></span>
+      </div>
+      <button class="btn-primary full-width" onclick="placeOrder()">Checkout & Place Order</button>
+    </div>
+  </aside>
+
+  <!-- Table Reservation Modal -->
+  <div class="modal-backdrop" id="booking-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Reserve a Table</h2>
+        <button class="close-btn" onclick="closeBookingModal()">✕</button>
+      </div>
+
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="guest-name">Full Name</label>
+          <input type="text" id="guest-name" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="guest-phone">Phone Number</label>
+          <input type="tel" id="guest-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booking-date">Date</label>
+            <input type="date" id="booking-date" required />
+          </div>
+          <div class="form-group">
+            <label for="booking-time">Time Slot</label>
+            <select id="booking-time" required>
+              <option value="12:30 PM">12:30 PM (Lunch)</option>
+              <option value="02:00 PM">02:00 PM (Lunch)</option>
+              <option value="07:30 PM">07:30 PM (Dinner)</option>
+              <option value="09:00 PM">09:00 PM (Dinner)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="guest-count">Number of Guests</label>
+          <select id="guest-count">
+            <option value="2">2 Guests</option>
+            <option value="4" selected>4 Guests</option>
+            <option value="6">6 Guests</option>
+            <option value="8">8+ Guests</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary full-width">Confirm Reservation</button>
+      </form>
+
+      <div id="booking-confirmation" class="confirmation-box hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
